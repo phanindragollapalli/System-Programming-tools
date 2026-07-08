@@ -16,7 +16,7 @@ Repository Layout
 - `C shark/`: libpcap-based live network capture, protocol filtering, and L2/L3/L4 decoding
 
 
-Part 1: Shell Implementation (`C shell/`)
+C Shell Implementation (`C shell/`)
 =======================================
 
 Build
@@ -256,7 +256,7 @@ To run the custom shell on your laptop:
    ```
 
 
-Part 2: S.H.A.M. Protocol and Networking (`SHAM protocol/`)
+S.H.A.M. Protocol and Networking (`SHAM protocol/`)
 =========================================================
 
 Build
@@ -479,7 +479,7 @@ To test the S.H.A.M. Protocol locally on your computer, you can run the server a
      You can now type messages in either terminal. Watch as the custom protocol reliably delivers the text despite the simulated UDP packet drops!
 
 
-Part 3: C-Shark Implementation (`C shark/`)
+C-Shark Implementation (`C shark/`)
 ===========================================
 
 Build
