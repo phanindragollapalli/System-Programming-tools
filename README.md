@@ -227,6 +227,35 @@ Signal forwarding:
 If foreground command stops, it is registered as background-stopped and prompt is reprinted.
 
 
+Usage Guide
+-----------
+
+To run the custom shell on your laptop:
+
+1. **Compilation**: Open a terminal, navigate to `C shell/`, and build the project using `make`.
+   ```bash
+   make
+   ```
+2. **Execution**: Run the compiled binary to enter the interactive shell session.
+   ```bash
+   ./shell.out
+   ```
+3. **Basic Commands**: You can run standard Unix utilities (e.g., `echo`, `cat`, `grep`) because the shell automatically forks and executes external binaries found in your `PATH`.
+4. **Using Builtins**:
+   - `hop <directory>` to change directories (similar to `cd`). Use `hop ~` for the home directory.
+   - `reveal -a -l` to list directory contents including hidden files and detailed information.
+   - `log` to view your command history.
+5. **Background Tasks**: Append `&` to any command to run it in the background.
+   ```bash
+   sleep 10 &
+   ```
+   Check on it using the `activities` command.
+6. **Pipelines and Redirection**: Chain commands together just like a standard Unix shell.
+   ```bash
+   reveal -l | grep "txt" > output.txt
+   ```
+
+
 Part 2: S.H.A.M. Protocol and Networking (`SHAM protocol/`)
 =========================================================
 
@@ -417,22 +446,37 @@ Server (`server.c`):
 Both client and server support interactive `--chat` mode using `select()` to multiplex STDIN user input and UDP socket receive path.
 
 
-Run Examples
-------------
+Usage Guide
+-----------
 
-File transfer:
+To test the S.H.A.M. Protocol locally on your computer, you can run the server and client in two separate terminal windows.
 
-```bash
-./server 8080
-./client localhost 8080 input.bin output.bin
-```
+1. **Compilation**: Navigate to `SHAM protocol/` and build the project.
+   ```bash
+   make
+   ```
+   *(Note: Ensure you have `libssl-dev` or OpenSSL installed on your system for the MD5 hash verification step).*
 
-Chat mode with simulated loss:
+2. **File Transfer Mode**:
+   - **Terminal 1 (Server)**: Start the server and tell it to listen on a port (e.g., 8080).
+     ```bash
+     ./server 8080
+     ```
+   - **Terminal 2 (Client)**: Connect to the server on `localhost`, specifying the file you want to send and the destination filename.
+     ```bash
+     ./client localhost 8080 input.bin output.bin
+     ```
 
-```bash
-./server 8080 --chat 0.05
-./client localhost 8080 --chat 0.05
-```
+3. **Chat Mode (with Simulated Network Loss)**:
+   - **Terminal 1 (Server)**: Start the chat server and simulate a 5% packet loss rate.
+     ```bash
+     ./server 8080 --chat 0.05
+     ```
+   - **Terminal 2 (Client)**: Connect to the chat server on `localhost` with the same simulated packet loss.
+     ```bash
+     ./client localhost 8080 --chat 0.05
+     ```
+     You can now type messages in either terminal. Watch as the custom protocol reliably delivers the text despite the simulated UDP packet drops!
 
 
 Part 3: C-Shark Implementation (`C shark/`)
